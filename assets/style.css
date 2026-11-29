@@ -91,6 +91,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px}
 .doc{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 /* Tableaux de cas dans les pages SEO : lisibles et sans débordement sur mobile */
 .section>table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
-.section>table th,.section>table td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
-.section>table .num{text-align:right}
-@media screen and (max-width:480px){.section>table{font-size:12.5px}.section>table th,.section>table td{padding:5px 3px}}
+.section>table th,.section>table td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word;hyphens:auto}
+.section>table .num{text-align:right;white-space:nowrap;hyphens:none}
+@media screen and (max-width:480px){.section>table{font-size:12.5px;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.section>table th,.section>table td{padding:5px 3px}}
