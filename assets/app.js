@@ -257,4 +257,10 @@
 
   window.NovaFacture = { compute, PRESETS, applyState, nextNumber, toast, money, get state() { return state; } };
   document.addEventListener("DOMContentLoaded", init);
+  // Application installable et utilisable hors connexion (service worker à la racine du site)
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    const root = document.documentElement.lang === "en" ? "../" : "./";
+    window.addEventListener("load", () => navigator.serviceWorker.register(root + "sw.js").catch(() => {}));
+  }
+
 })();

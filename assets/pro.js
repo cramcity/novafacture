@@ -92,7 +92,15 @@
           <button type="button" class="btn ghost small" data-act="del" aria-label="${L("Supprimer", "Delete")}">×</button>
         </td></tr>`;
     }).join("");
-    box.innerHTML = (cards ? `<div class="nf-kpis">${cards}</div>` : "") + (docs.length
+    // Rappel des échéances : factures envoyées en retard ou dues dans les 7 prochains jours
+    const soon = new Date(); soon.setDate(soon.getDate() + 7); const soonStr = soon.toISOString().slice(0, 10);
+    const late = docs.filter((d) => statusOf(d) === "overdue").length;
+    const dueSoon = docs.filter((d) => d.state.type === "invoice" && d.status === "sent" && d.state.due && d.state.due >= today() && d.state.due <= soonStr).length;
+    const alert = (late || dueSoon) ? `<div class="nf-alert" role="status">⏰ ${[
+      late ? L(`${late} facture${late > 1 ? "s" : ""} en retard — utilisez « Relancer »`, `${late} overdue invoice${late > 1 ? "s" : ""} — use "Remind"`) : "",
+      dueSoon ? L(`${dueSoon} facture${dueSoon > 1 ? "s" : ""} à échéance dans les 7 jours`, `${dueSoon} invoice${dueSoon > 1 ? "s" : ""} due within 7 days`) : ""
+    ].filter(Boolean).join(" · ")}</div>` : "";
+    box.innerHTML = alert + (cards ? `<div class="nf-kpis">${cards}</div>` : "") + (docs.length
       ? `<div class="nf-table"><table><thead><tr><th>${L("Document", "Document")}</th><th>${L("Client / date", "Client / date")}</th><th class="num">${L("Total", "Total")}</th><th>${L("Statut", "Status")}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
       : `<p style="color:var(--muted)">${L("Aucun document enregistré. Remplissez le formulaire puis cliquez sur « Enregistrer ce document ».", "No saved documents yet. Fill in the form, then click \"Save this document\".")}</p>`);
   }

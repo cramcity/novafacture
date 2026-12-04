@@ -1,0 +1,15 @@
+{
+  "name": "NovaFacture — factures et devis gratuits",
+  "short_name": "NovaFacture",
+  "description": "Créez factures, devis et reçus en PDF. Gratuit, sans compte, vos données restent sur votre appareil.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#2f4cdd",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
